@@ -1,0 +1,12 @@
+{
+  "note": "Single source of truth for picture. Silent film: no music, no SFX, no VO. The 120 BPM grid is nominal (no beats.json): 1 beat = 0.5 s, 1 bar = 4 beats = 2 s. Beat numbers follow docs/shotlist.md.",
+  "title": "website promo reel",
+  "duration": 60,
+  "fps": 60,
+  "bpm": 120,
+  "formats": ["9x16"],
+  "music": { "source": "none" },
+  "voiceover": null,
+  "marks": { "hook": 0, "site": 8, "end": 108, "cta": 109, "done": 120 },
+  "sfx": []
+}
