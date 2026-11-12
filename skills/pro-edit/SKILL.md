@@ -1,11 +1,11 @@
 ---
 name: pro-edit
-description: Turn raw footage into a professional edit through a staged pipeline (watch, transcript, asset plan, optional rough cut, cut audit, take geometry, assets, build in HyperFrames, captions and sound, render, review gate). Use when the user hands over a raw video or footage file and says "edit this", "make this a professional edit", "make these changes", "edit it like this reference", "learn this editing style", or wants a B-roll folder indexed. Routes to the right edit format and drives /hyperframes for the build.
+description: Turn raw footage into a professional edit through a staged pipeline (watch, transcript, asset plan, optional rough cut, cut audit, take geometry, assets, build, captions and sound, render, review gate). By default the owner's footage is edited like his দূরের ফোঁটা reel - hook on top from frame 0, bold changing captions at the bottom, pen marks and stamped wall graphics that act out each line, cartoons composited into the site, Comment KEYWORD CTA. Use when the user hands over a raw video or footage file and says "edit this", "make this a professional edit", "make these changes", "edit it like this reference", "learn this editing style", or wants a B-roll folder indexed. Routes to the right edit format and drives /hyperframes for the build.
 ---
 
 # Pro edit
 
-A raw take goes through fixed stages. Each stage writes a file and has a gate, so every edit is planned before it's built, checked before it's shown, and repeatable. HyperFrames composes and renders (load `/hyperframes` before stage 7). This skill decides what goes where, and when.
+A raw take goes through fixed stages. Each stage writes a file and has a gate, so every edit is planned before it's built, checked before it's shown, and repeatable. HyperFrames composes and renders (load `/hyperframes` before stage 7), except in the default format `formats/site-footage-reel.md`, which builds a Remotion overlay and composites it with ffmpeg. This skill decides what goes where, and when.
 
 The pipeline follows the one in Nishant Chahar's video "I Fully Automated My Video Editing Using Claude Code" (YouTube, 6 Oct 2026). His 25 skill files are behind a paid Substack, so nothing here is copied from them. Every stage is rebuilt on free local tools.
 
@@ -41,10 +41,20 @@ On a new session in an existing `edit/`, read `project.md` and `PLAN.md` first. 
 
 ## Router: pick the format
 
-Read the request and the watch sheets, then pick one file from `formats/` (two at most, one as the base). If the user names a style that has no file, or gives a reference video or link, run `references/learn-style.md` first. That saves the new style as a format, so the next edit can reuse it.
+**Default: `formats/site-footage-reel.md` (the দূরের ফোঁটা edit).** When the owner hands over raw footage and doesn't name another style, edit it that way:
+- the hook on top from frame 0;
+- bold one-line captions at the bottom;
+- pen marks and wall graphics that act out each line;
+- cartoons in the site's frames where the screen is empty;
+- the Comment KEYWORD CTA.
+
+That format file overrides house rules 2 and 3 and stages 7 to 9 (it's built in Remotion), and it says how. Use the other formats below only when he asks for them, or when the footage clearly isn't his kind (a long YouTube talk, for example).
+
+Otherwise, read the request and the watch sheets, then pick one file from `formats/` (two at most, one as the base). If the user names a style that has no file, or gives a reference video or link, run `references/learn-style.md` first. That saves the new style as a format, so the next edit can reuse it.
 
 | Footage and request | Format |
 | --- | --- |
+| **Default.** His phone footage, usually of a site or app he built, with VO; "edit this", "like the ফোঁটা / বিজয়া reel" | `formats/site-footage-reel.md` |
 | Talking head, "add captions", "make it clean" | `formats/caption-edit.md` |
 | Talking head with a few headline words worth landing big | `formats/layered-head.md` (text behind the head) |
 | Talking about a website, app or tool | `formats/screen-split.md` |
