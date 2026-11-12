@@ -94,6 +94,10 @@ ffmpeg -hide_banner -i out/<slug>.mp4 -af "silencedetect=noise=-38dB:d=0.9" -f n
 
 Expect h264, 1080x1920, 30/1, the duration from `npx remotion compositions`, an aac stream, and a silence at each time `vo.mjs` printed. Send the MP4 with `SendUserFile`.
 
+### 7b. Caption
+
+Every render ends with its Instagram caption. Don't wait to be asked, and don't stop for approval. Follow `references/caption.md`. It has the shape (hook, one send ask, label, 5 tags), the tag check and the lint. Save the caption to `videos/<slug>/caption.md`. If the project has `references/story-reel-captions.md`, add it there too, newest first, with the date and any posting-time note. Put it in the closing message as a code block ready to paste. Post nothing.
+
 ### 8. Close
 
 Update `references/<slug>-reel-script.md`, add a project memory for the reel, and append the date, hook and first line to `~/.claude/instagram/log.md` if that file exists. If the kit changed or a new mistake turned up, put the fix back in `src/story-kit/` and `references/animation.md`, and copy the changed kit files into this skill's `kit/` folder so the shared copy stays current.
@@ -106,4 +110,5 @@ The closing message says, in Bangla mixed with English:
 - the Instagram AI info label is needed;
 - single-source facts and time words that depend on the post date;
 - any draft saved from the ElevenLabs editor;
+- the caption from step 7b, in a code block, with any "post before" note;
 - nothing was committed.

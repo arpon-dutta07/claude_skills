@@ -130,3 +130,7 @@ Look for these on every review round.
 27. A cue one word off, seen only in the MP4. Check every cue index against `words.txt`, above all on the last shot.
 28. A firework burst with a fixed-size centre flash read as a moon in a small window (and Kali Puja falls on Amavasya). Scale the flash with the burst radius and let it fade in the first fifth of the burst.
 29. A grown figure standing behind a parapet with lamps on it lost his chest and hands to the wall. Raise the hip until the hands and anything they hold clear the parapet and the flames.
+30. A lone raised finger in the middle of a fist read as a rude gesture. For "remember" or "one", put the index finger on the thumb side, the curled fingers beside it and the thumb across them (`PararAsolSompod` `Finger`).
+31. `PopG` scales around `x y` but does not move its child. A prop drawn at its own origin (`Heart`, `Diya`) lands in the top-left corner: wrap it in a `translate` to the same `x y`.
+32. `Phone` children are in the phone's own coordinates, centred on the phone. Absolute art inside it leaves the screen blank: wrap it in `translate(-x -y)`.
+33. A puppet on a balcony or in a window showed its legs below the sill. Clip it to the opening.
