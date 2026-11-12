@@ -16,7 +16,7 @@ Video and reel pipelines for [Claude Code](https://claude.com/claude-code), one 
 Open Claude Code and paste this, with the skill names you want:
 
 ```
-Install the Claude Code skills story-reel and pro-edit from https://github.com/<github-user>/claude-skills .
+Install the Claude Code skills story-reel and pro-edit from https://github.com/arpon-dutta07/claude_skills .
 Clone the repo, copy each folder from skills/<name> into ~/.claude/skills/<name>,
 install what each SKILL.md says it needs, and tell me what is still missing.
 ```
@@ -24,14 +24,14 @@ install what each SKILL.md says it needs, and tell me what is still missing.
 ## Install by hand
 
 ```bash
-git clone https://github.com/<github-user>/claude-skills.git
-cp -r claude-skills/skills/story-reel ~/.claude/skills/
+git clone https://github.com/arpon-dutta07/claude_skills.git
+cp -r claude_skills/skills/story-reel ~/.claude/skills/
 ```
 
 On Windows PowerShell:
 
 ```powershell
-git clone https://github.com/<github-user>/claude-skills.git
+git clone https://github.com/arpon-dutta07/claude_skills.git
 Copy-Item -Recurse claude-skills\skills\story-reel $HOME\.claude\skills\
 ```
 
@@ -48,7 +48,7 @@ npx skills add heygen-com/hyperframes -g -a claude-code
 ## Update
 
 ```bash
-cd claude-skills && git pull
+cd claude_skills && git pull
 ```
 
 Then copy the updated folders into `~/.claude/skills/` again.
