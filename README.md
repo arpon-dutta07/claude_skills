@@ -32,7 +32,7 @@ On Windows PowerShell:
 
 ```powershell
 git clone https://github.com/arpon-dutta07/claude_skills.git
-Copy-Item -Recurse claude-skills\skills\story-reel $HOME\.claude\skills\
+Copy-Item -Recurse claude_skills\skills\story-reel $HOME\.claude\skills\
 ```
 
 Restart Claude Code, then type `/story-reel` (or just describe the job and Claude picks the skill).
