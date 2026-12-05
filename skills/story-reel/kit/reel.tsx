@@ -40,7 +40,8 @@ export const reelTimeline = (words: VoWord[], shotWords: number[]): ReelTimeline
   };
 };
 
-const TimelineContext = createContext<ReelTimeline | null>(null);
+/** Exported so other kits (block-kit) can provide the same timeline to Say. */
+export const TimelineContext = createContext<ReelTimeline | null>(null);
 
 export const useTimeline = (): ReelTimeline => {
   const t = useContext(TimelineContext);

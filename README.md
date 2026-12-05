@@ -8,6 +8,7 @@ Video and reel pipelines for [Claude Code](https://claude.com/claude-code), one 
 | [`website-promo`](skills/website-promo) | Instagram promo reel of a website you built: the real site, frame by frame, hook on frame 0 | `motion-reel` |
 | [`pro-edit`](skills/pro-edit) | Raw footage to a professional edit: transcript, asset plan, HyperFrames build, captions, review, render | HyperFrames skills, Node 22+, ffmpeg |
 | [`story-reel`](skills/story-reel) | Script to animated 9:16 voiceover reel: Eleven v4 voice, word timing, paper-puppet animation, MP4 | A Remotion project, ElevenLabs account, Chrome with Claude in Chrome |
+| [`block-town`](skills/block-town) | Bangla "এই শহরে / In this town" reels in a 3D clay-block toy style: script first, then after your OK voice, word timing, three.js animation, MP4 | A Remotion project, `story-reel`, `@remotion/three` + `three` + `@react-three/fiber`, ElevenLabs account, Chrome with Claude in Chrome |
 
 > `motion-reel` is the Motion Reel Kit by Lukas ([weekly10x.com](https://www.weekly10x.com)), included here with credit. The other three are mine.
 
