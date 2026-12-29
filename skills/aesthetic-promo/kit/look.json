@@ -1,0 +1,18 @@
+{
+  "base": "bg/chosen.jpg",
+  "pts": [[0,598],[540,615],[1080,598],[0,1106],[540,1093],[1080,1108]],
+  "whiteScreen": true,
+  "glowHue": [4, 48],
+  "glowStrength": 0.8,
+  "head": {
+    "logos": [["claude", "Claude"], ["antigravity", "Antigravity"], ["chatgpt", "ChatGPT"]],
+    "line1": "",
+    "line2": "= a cinematic <thing> website",
+    "y1": 352, "y2": 428
+  },
+  "cta": ["Comment \u201cKEYWORD\u201d", "to get the link!"],
+  "ctaY": 1268,
+  "ctaIn": 0.43,
+  "font": "C:/Windows/Fonts/seguisb.ttf",
+  "fontBold": "C:/Windows/Fonts/segoeuib.ttf"
+}

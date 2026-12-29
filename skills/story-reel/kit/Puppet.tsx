@@ -7,7 +7,7 @@ const SW = 7;
 const line = { stroke: C.ink, strokeWidth: SW, strokeLinejoin: "round", strokeLinecap: "round" } as const;
 
 export type Seg = { a: number; b: number };
-export type Look = "dadu" | "prof" | "wife" | "young" | "son" | "boy" | "doctor";
+export type Look = "dadu" | "prof" | "wife" | "young" | "son" | "boy" | "doctor" | "bou" | "girl" | "hawker";
 export type Mouth = "line" | "open" | "o" | "worry" | "smile";
 export type Eyes = "dot" | "wide" | "down" | "closed";
 export type Brow = "calm" | "up" | "worry" | "angry";
@@ -36,19 +36,25 @@ const sleeveFor: Record<Look, string> = {
   dadu: "url(#hCream)",
   prof: "url(#hCream)",
   wife: C.skin,
+  bou: C.skin,
   young: "url(#hBrick)",
   son: "url(#hTeal)",
   boy: "url(#hCream)",
   doctor: "url(#hCream)",
+  girl: C.skin,
+  hawker: "url(#hKhaki)",
 };
 const pantFor: Record<Look, string> = {
   dadu: "url(#hCream)",
   prof: "url(#hCream)",
   wife: "url(#hCream)",
+  bou: "url(#hBrick)",
   young: "url(#hTeal)",
   son: "url(#hDeep)",
   boy: "url(#hTeal)",
   doctor: "url(#hDeep)",
+  girl: "url(#hCream)",
+  hawker: "url(#hDeep)",
 };
 
 const Arm: React.FC<{ x: number; y: number; seg: Seg; fill: string; hand?: React.ReactNode }> = ({
@@ -100,6 +106,45 @@ const Hair: React.FC<{ look: Look }> = ({ look }) => {
       />
     );
   }
+  if (look === "bou") {
+    return (
+      <g {...line}>
+        <circle cx={0} cy={-128} r={46} fill={C.ink} />
+        <path
+          d="M-98 34 C-128 -120 -30 -140 0 -122 C30 -140 128 -120 98 34 C92 -30 40 -88 0 -96 C-40 -88 -92 -30 -98 34 Z"
+          fill={C.ink}
+        />
+        <path d="M0 -96 V-70" fill="none" stroke={C.brick} strokeWidth={8} />
+      </g>
+    );
+  }
+  if (look === "girl") {
+    /* Two short bunches, kept outside x ±100 so they never cross an eye. */
+    return (
+      <g {...line}>
+        <circle cx={-120} cy={-44} r={36} fill={C.ink} />
+        <circle cx={120} cy={-44} r={36} fill={C.ink} />
+        <circle cx={-102} cy={-62} r={12} fill={C.brick} strokeWidth={5} />
+        <circle cx={102} cy={-62} r={12} fill={C.brick} strokeWidth={5} />
+        <path
+          d="M-96 -6 C-124 -120 -30 -146 34 -134 C112 -120 118 -40 96 -6 C78 -60 30 -88 -30 -68 C-60 -60 -86 -40 -96 -6 Z"
+          fill={C.ink}
+        />
+      </g>
+    );
+  }
+  if (look === "hawker") {
+    /* Salt-and-pepper hair, a man near fifty. */
+    return (
+      <g {...line}>
+        <path
+          d="M-96 -6 C-124 -120 -30 -146 34 -134 C112 -120 118 -40 96 -6 C78 -60 30 -88 -30 -68 C-60 -60 -86 -40 -96 -6 Z"
+          fill={C.greyDark}
+        />
+        <path d="M-90 -40 C-80 -66 -60 -80 -40 -84 M-30 -112 C0 -122 30 -120 56 -110 M86 -40 C80 -60 70 -72 56 -80" fill="none" stroke={C.grey} strokeWidth={6} />
+      </g>
+    );
+  }
   if (look === "wife") {
     return (
       <g {...line}>
@@ -121,7 +166,7 @@ const Hair: React.FC<{ look: Look }> = ({ look }) => {
 };
 
 export const Face: React.FC<FaceProps> = ({ look = "dadu", mouth = "line", eyes = "dot", brow = "calm" }) => {
-  const bare = look === "young" || look === "son" || look === "boy" || look === "doctor";
+  const bare = look === "young" || look === "son" || look === "boy" || look === "doctor" || look === "bou" || look === "girl" || look === "hawker";
   const specs = !bare;
   const browY = brow === "up" ? -62 : -46;
   const browPath = (side: 1 | -1) => {
@@ -169,6 +214,9 @@ export const Face: React.FC<FaceProps> = ({ look = "dadu", mouth = "line", eyes 
       {look === "dadu" || look === "prof" ? (
         <path d="M-44 66 Q-20 44 0 56 Q20 44 44 66 Q18 62 0 66 Q-18 62 -44 66 Z" fill={C.grey} {...line} strokeWidth={5} />
       ) : null}
+      {look === "hawker" ? (
+        <path d="M-46 64 Q-22 46 0 56 Q22 46 46 64 Q20 64 0 62 Q-20 64 -46 64 Z" fill={C.ink} {...line} strokeWidth={5} />
+      ) : null}
       {mouth === "line" ? <path d="M-18 84 h36" fill="none" {...line} strokeWidth={6} /> : null}
       {mouth === "smile" ? <path d="M-24 80 q24 20 48 0" fill="none" {...line} strokeWidth={6} /> : null}
       {mouth === "worry" ? <path d="M-24 90 q12 -14 24 -4 t24 -2" fill="none" {...line} strokeWidth={6} /> : null}
@@ -202,6 +250,16 @@ const Torso: React.FC<{ look: Look }> = ({ look }) => {
       </g>
     );
   }
+  if (look === "bou") {
+    return (
+      <g>
+        <path d="M-110 -320 Q0 -350 110 -320 L120 -110 Q0 -96 -120 -110 Z" fill="url(#hMint)" {...line} />
+        <path d="M-150 30 Q-136 -130 -116 -130 L116 -130 Q136 -130 150 30 Q0 50 -150 30 Z" fill="url(#hBrick)" {...line} />
+        <path d="M-146 4 Q0 24 146 4" fill="none" stroke={C.teal} strokeWidth={14} />
+        <path d="M-92 -320 L-26 -326 L118 -96 L66 -60 Z" fill="url(#hBrick)" {...line} />
+      </g>
+    );
+  }
   if (look === "wife") {
     return (
       <g>
@@ -230,6 +288,35 @@ const Torso: React.FC<{ look: Look }> = ({ look }) => {
         <path d="M-122 -320 Q0 -350 122 -320 L134 10 Q0 24 -134 10 Z" fill="url(#hCream)" {...line} />
         <path d="M-20 -322 L20 -322 L36 -130 L0 -92 L-36 -130 Z" fill="url(#hBrick)" {...line} strokeWidth={5} />
         <path d="M-56 -338 L0 -286 L56 -338 L30 -354 L0 -326 L-30 -354 Z" fill={C.cream} {...line} />
+      </g>
+    );
+  }
+  if (look === "girl") {
+    /* A mint frock with a cream collar and a brick sash. */
+    return (
+      <g>
+        <path d="M-110 -320 Q0 -350 110 -320 L120 -130 L160 60 Q0 82 -160 60 L-120 -130 Z" fill="url(#hMint)" {...line} />
+        <path d="M-122 -134 Q0 -116 122 -134" fill="none" stroke={C.brick} strokeWidth={14} />
+        <path d="M-56 -338 L0 -290 L56 -338 L30 -354 L0 -326 L-30 -354 Z" fill={C.cream} {...line} />
+      </g>
+    );
+  }
+  if (look === "hawker") {
+    /* Khaki half-shirt with a pocket, a cloth jhola on a strap from the left shoulder. */
+    return (
+      <g>
+        <path d="M-122 -320 Q0 -350 122 -320 L134 10 Q0 24 -134 10 Z" fill="url(#hKhaki)" {...line} />
+        <path d="M-52 -336 L0 -276 L52 -336 L28 -352 L0 -326 L-28 -352 Z" fill={C.khaki} {...line} />
+        <path d="M0 -276 V0" fill="none" {...line} strokeWidth={5} />
+        <circle cx={12} cy={-226} r={6} fill={C.ink} />
+        <circle cx={12} cy={-150} r={6} fill={C.ink} />
+        <rect x={-96} y={-246} width={64} height={70} rx={8} fill={C.khaki} {...line} strokeWidth={5} />
+        <path d="M-108 -330 L150 -60" fill="none" stroke={C.ink} strokeWidth={26} strokeLinecap="round" />
+        <path d="M-108 -330 L150 -60" fill="none" stroke={C.brickDeep} strokeWidth={14} strokeLinecap="round" />
+        <path d="M86 -96 L236 -96 L224 62 Q160 78 96 62 Z" fill="url(#hTerra)" {...line} />
+        <rect x={104} y={-122} width={40} height={40} rx={4} fill="url(#hBrick)" {...line} strokeWidth={5} transform="rotate(-8 124 -102)" />
+        <rect x={146} y={-128} width={40} height={44} rx={4} fill="url(#hMint)" {...line} strokeWidth={5} transform="rotate(6 166 -106)" />
+        <rect x={186} y={-120} width={36} height={38} rx={4} fill={C.cream} {...line} strokeWidth={5} />
       </g>
     );
   }

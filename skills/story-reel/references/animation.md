@@ -52,7 +52,7 @@ Labels are the only text that is not the VO's words: `Pill` for place and time, 
 
 ## Puppet
 
-Hips are the origin. `rotate(+)` swings a down-pointing limb to screen left. `a` is the shoulder or hip, `b` the elbow or knee relative to it. Looks: `dadu`, `prof`, `wife`, `young`, `son` (teal office shirt, collar, belt, dark trousers), `boy` (school uniform, brick tie), `doctor` (white coat, stethoscope, same tie); add a look to `Puppet.tsx` when a story needs a new person. `mouth`: line, open, o, worry, smile. `eyes`: dot, wide, down, closed. `brow`: calm, up, worry, angry. `front` draws before the arms, `over` on top, `handL`/`handR` in the hand.
+Hips are the origin. `rotate(+)` swings a down-pointing limb to screen left. `a` is the shoulder or hip, `b` the elbow or knee relative to it. Looks: `dadu`, `prof`, `wife`, `young`, `son` (teal office shirt, collar, belt, dark trousers), `boy` (school uniform, brick tie), `doctor` (white coat, stethoscope, same tie), `bou` (young wife: dark bun, sindoor, brick sari with a teal border, no glasses; `wife` is the older, grey-haired one), `girl` (a girl of about 10: mint frock, brick sash, two short bunches; use s 0.6 to 0.7 next to a grown-up), `hawker` (a man near fifty: salt-and-pepper hair, moustache, khaki half-shirt with a pocket, a terra jhola on a brick strap at the right hip with handkerchiefs in it; built for KemonAchhen); add a look to `Puppet.tsx` when a story needs a new person. `mouth`: line, open, o, worry, smile. `eyes`: dot, wide, down, closed. `brow`: calm, up, worry, angry. `front` draws before the arms, `over` on top, `handL`/`handR` in the hand.
 
 Floor `y=1640`. Standing hip `y ≈ floor - 425 * s`. Seated: `seated`, chair `y=1360`, puppet `y=1352`, feet about 295 below `y`. Draw `Chair`, then `Puppet`, then `ChairArms`.
 
@@ -116,7 +116,7 @@ Look for these on every review round.
 17. Something meant to be found, showing before the moment. Keep it behind what hides it until the cue.
 12. Two story-reel sessions editing `src/story-kit/` at once. Check the kit file times and `ListAgents` before patching. If another session is on the kit, put new looks and props in the reel folder (`src/compositions/<Name>/Puppet.tsx`, a copy of the kit one, and `Props.tsx`) and leave the kit alone.
 13. A plait or other hair drawn over the eye. `Hair` paints after the face, so keep it outside x ±90 near eye height.
-14. The same word twice on one `Say` line: `Say` keys words by their text. Join a doubled word with a hyphen (`ছেঁড়া-ছেঁড়া`), in `script.txt` too.
+14. The same word twice on one `Say` line: `Say` keys words by their text. Join a doubled word with a hyphen (`ছেঁড়া-ছেঁড়া`), in `script.txt` too. Found after the VO was made: hyphenate it in `script.txt`, re-run the aligner on the same take and `vo.mjs`; the audio stays (`KothaRakhchhilam`).
 15. A full-frame box lid or strap rising into a two-line title. Two lines at size 84 end near y 555, so keep art below y 600 through the whole move.
 18. Pointing arms crossed in an X over the person they pointed at.
 19. A ruler tip ending on a neck reads as a threat. Stop it short.
@@ -134,3 +134,24 @@ Look for these on every review round.
 31. `PopG` scales around `x y` but does not move its child. A prop drawn at its own origin (`Heart`, `Diya`) lands in the top-left corner: wrap it in a `translate` to the same `x y`.
 32. `Phone` children are in the phone's own coordinates, centred on the phone. Absolute art inside it leaves the screen blank: wrap it in `translate(-x -y)`.
 33. A puppet on a balcony or in a window showed its legs below the sill. Clip it to the opening.
+34. `wife` is grey-haired with glasses, so it reads as a grandmother next to a young husband. Use `bou` for a young wife.
+35. Running prettier on a kit file rewraps the whole file, and the skill's `kit/` copy then differs by hundreds of lines. Format only the reel's own files.
+36. A bench front panel in the same brown as the trousers made seated puppets read as standing. Keep the seat base a different colour from the pants (`KemonAchhen` `Coach`).
+37. A face that a later shot reveals showed early, because the body was placed without working out where the head lands (head top is hip minus 634 x `s`). Hide it behind a real object in the scene (`NoonKom` S15, a wedding valance), not a blank band.
+38. A rectangular clip around a held prop cut the sleeves square. Draw the prop and hands on their own at the same spot.
+39. A part-of-whole bar kept the whole's label on the remaining part, so it read as the remainder. Put the whole's label outside the bar.
+40. Writing `Shots.tsx` through a Bash heredoc fails with ENAMETOOLONG past about 30 KB on Windows. Use the Write tool.
+41. A seated sari puppet stood up and showed trousers and shoes. Give the standing pose its own long skirt and feet in `front` (`LebuMasima` `LongSkirt`).
+42. `down` eyes in a small window read as asleep. Put what the person is looking at (a lit phone) in view.
+43. An arm reaching in from the top of the frame crossed the title. Bring it in from the side, below y 600.
+44. A big garment with a loose top edge reads as a lampshade. Frame and clip it as a panel.
+45. A `wife` (grey-haired mother) in a cream or white skirt read as a widow's white sari. Give a living mother a coloured sari (teal, brick) in `front`, seated too (`AttarChhobi` `SKIRT`, `LAP`).
+46. Two `Say` lines in one shot (needed to split a repeated word or a speaker colour) overlapped when the first one wrapped. Put the second at the first's `y` plus its line count times about 1.15 times its size, and break the first by hand (`Shikhlam` S14, S19, S26).
+47. A kneel drawn by lowering a front-view puppet behind a low box still showed its legs under the floor line, and the raised rose landed in the other person's face. Clip the puppet at the box top, lower the hip to about 30·s above the floor, and aim the arm at the other's chest (`Shikhlam` `Kneel`).
+48. A plate drawn before the puppet who is about to put it down sat hidden behind his body, so he looked empty-handed. Draw a carried or set-down object after the puppet (`ThikSomoye` S23), and a close-up head with the object below it, not over the chin (S8).
+49. Stars drawn behind cream Bangla text read as the dot of a letter (ড়, য়) or a full stop. Keep the y 230 to 640 band of a night sky empty (`NaamtaBhul` `NightSky`).
+50. A hanging thread and a raised arm were placed on the puppet's own x, so the thread ran down his face. Tie it beside him: arm up on one side, thread at that hand.
+51. A dark figure seen through a doorway behind someone's head read as a second bun. Move the two apart by a head's width.
+52. Two shots of the same place in a row, at different zooms, doubled every face in the dissolve. Start the second shot at the zoom, centre and tilt the first one ends on, then push in (`NaamtaBhul` S36 to S38).
+53. The aligner stretched four words over the silences after them, so a shot cut late and a line landed inside a dissolve. Before building, check word ends against `silencedetect` and pull any word that runs into a silence back to the silence start (`BabarEktaiKaj` words 24, 127, 324, 340).
+54. Zooming a home scene around a centre low in the frame (cy 1100 to 1250) lifted the roof into the two-line Bangla text. Zoom around the text's lower edge (cy about 610) so the top band stays clear.

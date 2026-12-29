@@ -43,6 +43,12 @@ The ElevenLabs key in `~/Developer/video-use/.env` is speech-to-text only. Gener
    The second row can hand back the first take: icons, the player and a scripted click all gave the same file on 2026-11-05. Check the md5 of both downloads. If they match, say so and use the one take; the other stays in History.
 8. The files land in the user's Downloads folder (`~/Downloads`) as `ElevenLabs_<timestamp>_Subhajit - Grounded Bengali Storyteller_pvc_s50_sim75_v4.mp3` and the same name with ` (1)`. Copy them to `videos/<slug>/vo/take1.mp3` and `take2.mp3`. Close the tab.
 
+**Downloading from History** (2026-11-18): the download icon opens a menu (MP3, WAV, Advanced). Hover the row's right edge so the tooltip does not cover the icon. Then `find` "MP3 44.1kHz / 128kbps menuitem" and click it by ref; a coordinate click on the submenu downloaded nothing. These files are named `ElevenLabs_<UTC generation time>__s50_sim75_v4.mp3`, with no voice name, and the earlier time is Generation 1.
+
+**Second download blocked** (2026-11-22): after the first file, Generation 2 silently never arrived, from the row icon and from the History menu alike. Probably Chrome's automatic-downloads guard, not verified. The thing to try is the user's: allow automatic downloads for elevenlabs.io in Chrome site settings. Without it, use the one take and say the other is in History.
+
+**Two sessions, one Chrome:** the extension keeps one MCP tab group, so another session's `tabs_context` closes yours mid-task. If `ListAgents` shows another story-reel session, agree turns with `SendMessage` before opening ElevenLabs, and tell it which file times are yours.
+
 ## Word times
 
 From the repo root, for each take:
@@ -51,7 +57,7 @@ From the repo root, for each take:
 PYTHONUTF8=1 ~/Developer/video-use/.venv/Scripts/python.exe ~/Developer/video-use/helpers/transcribe.py videos/<slug>/vo/take1.mp3 --edit-dir videos/<slug>/vo --language bn
 ```
 
-Use the venv Python: system Python has no `requests`. The JSON lands in `videos/<slug>/vo/transcripts/`. The voice runs 120 to 130 wpm, so estimate length at 120 for a long script. `vo.mjs` uses Scribe's own times for words it spelled differently (কোনও / কোনো), so only words Scribe missed are interpolated.
+Use the venv Python: system Python has no `requests`. The JSON lands in `videos/<slug>/vo/transcripts/`. If the Scribe key is out of credits, force-align instead with `videos/masher-hisheb/vo/align_bn.py` (torchaudio MMS_FA, Scribe-shaped JSON) in the IndicF5 venv: `python.exe -I -X utf8 align_bn.py script.txt take1.mp3 transcripts/take1.json`. Every word matches, so compare takes by the per-word `score` and the gaps instead of the match count. The voice runs 120 to 130 wpm, so estimate length at 120 for a long script. `vo.mjs` uses Scribe's own times for words it spelled differently (কোনও / কোনো), so only words Scribe missed are interpolated.
 
 ## Pick a take
 
@@ -61,6 +67,10 @@ node ~/.claude/skills/story-reel/scripts/vo.mjs <Name> take2 --dry
 ```
 
 Take the one with more words matched, unless its longest gap is over about 1.2 s or a word was clearly misread. A higher match means both a cleaner read and better timing. The user's ear overrules this, so keep both files and name the other take in the closing message.
+
+## A word the voice says wrong
+
+The Bangla voice drops the last "ও" sound from some words: মানত came out as "মান্ত". Spell it as it sounds (মানোত) in a second file, `script-spoken.txt`, and paste that into ElevenLabs. Keep the right spelling in `script.txt`, because that file is the on-screen text and the aligner reads both the same way. Try the respelling on two or three short lines first (about 100 credits), before paying for the whole script again. To check without ears, `videos/naamta-bhul/vo/vowel.py` measures the vowel: 60 to 80 ms was wrong, 100 to 160 ms was right. Cut the sentences out first; on a whole take it is slow.
 
 ## Silent beats
 
